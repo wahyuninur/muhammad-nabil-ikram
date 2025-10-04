@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Edukasi Anti-Kemiskinan & Kesadaran Ekonomi</title>
+  <style>
+    :root{
+      --bg:#f7fbfa;
+      --card:#ffffff;
+      --accent:#0b71c7;
+      --muted:#666;
+      --maxw:1000px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#111;line-height:1.5;}
+    .container{max-width:var(--maxw);margin:0 auto;padding:1rem;}
+    .site-header{background:linear-gradient(90deg, #0b71c7 0%, #0369a1 100%);color:white;padding:.8rem 0;}
+    .site-header .container{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+    .brand{margin:0;font-size:1.25rem;letter-spacing:.5px}
+    nav{display:flex;gap:.5rem}
+    .nav-btn{background:transparent;border:1px solid rgba(255,255,255,.2);color:white;padding:.4rem .6rem;border-radius:6px;cursor:pointer}
+    .nav-btn:hover{opacity:.9}
+    .hero{background:var(--card);padding:1.25rem;border-radius:10px;margin:1rem 0;box-shadow:0 6px 18px rgba(12,40,60,.06)}
+    .hero h2{margin:0 0 .25rem}
+    .cta-row{margin-top:.75rem;display:flex;gap:.5rem}
+    .primary{background:var(--accent);color:white;border:none;padding:.6rem .9rem;border-radius:8px;cursor:pointer;}
+    .secondary{background:transparent;border:1px solid var(--accent);color:var(--accent);padding:.5rem .8rem;border-radius:8px;text-decoration:none;}
+    .card-grid{margin:1rem 0}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.9rem}
+    .card{background:var(--card);padding:1rem;border-radius:8px;box-shadow:0 6px 18px rgba(12,40,60,.04)}
+    .card h4{margin:0 0 .5rem}
+    .open-lesson{margin-top:.5rem;padding:.45rem .6rem;border-radius:6px;border:1px solid #ccc;background:transparent;cursor:pointer}
+    .hidden{display:none}
+    .modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.4);padding:1rem;z-index:40;}
+    .modal-content{background:var(--card);padding:1rem;border-radius:10px;max-width:720px;width:100%;position:relative}
+    .close{position:absolute;right:10px;top:10px;border:none;background:transparent;font-size:1.1rem;cursor:pointer}
+    .modal-actions{display:flex;gap:.5rem;margin-top:1rem}
+    #question-box{background:var(--card);padding:1rem;border-radius:8px;min-height:140px;box-shadow:0 6px 18px rgba(12,40,60,.03)}
+    .quiz-controls{display:flex;gap:.5rem;margin-top:.6rem}
+    .budget-form{display:flex;flex-direction:column;gap:.6rem;max-width:420px}
+    .budget-form label{display:flex;flex-direction:column;font-size:.95rem}
+    .budget-result{margin-top:.8rem;background:var(--card);padding:.8rem;border-radius:8px;box-shadow:0 6px 18px rgba(12,40,60,.03)}
+    .site-footer{margin-top:1.5rem;padding:1rem 0;color:var(--muted);text-align:center}
+    @media (max-width:640px){
+      .site-header .container{flex-direction:column;align-items:flex-start}
+      nav{width:100%;display:flex;flex-wrap:wrap}
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1 class="brand">BijakEkonomi</h1>
+      <nav aria-label="Navigasi utama">
+        <button id="btn-lessons" class="nav-btn">Pelajaran</button>
+        <button id="btn-quiz" class="nav-btn">Kuis</button>
+        <button id="btn-budget" class="nav-btn">Kalkulator</button>
+        <button id="btn-resources" class="nav-btn">Sumber</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+    <!-- Hero -->
+    <section id="hero" class="hero">
+      <h2>Belajar membangun ketahanan ekonomi</h2>
+      <p>Misi kami: meningkatkan literasi finansial, mengurangi kerentanan terhadap kemiskinan,
+        dan memberi alat praktis untuk mengelola uang, usaha kecil, dan komunitas.</p>
+      <div class="cta-row">
+        <button id="start-lessons" class="primary">Mulai Pelajaran</button>
+        <a class="secondary" href="#resources">Sumber & Donasi</a>
+      </div>
+    </section>
+
+    <!-- Lessons -->
+    <section id="lessons" class="card-grid hidden" aria-hidden="true">
+      <h3>Pelajaran Singkat</h3>
+      <div class="cards">
+        <article class="card">
+          <h4>1. Dasar-dasar Anggaran</h4>
+          <p>Langkah praktis membuat anggaran rumah tangga sederhana.</p>
+          <button class="open-lesson" data-lesson="budget">Buka</button>
+        </article>
+        <article class="card">
+          <h4>2. Menabung & Dana Darurat</h4>
+          <p>Mengapa dana darurat penting dan cara mulai menabung sedikit demi sedikit.</p>
+          <button class="open-lesson" data-lesson="savings">Buka</button>
+        </article>
+        <article class="card">
+          <h4>3. Pendapatan Tambahan</h4>
+          <p>Ide usaha kecil dan peningkatan keterampilan yang terjangkau.</p>
+          <button class="open-lesson" data-lesson="income">Buka</button>
+        </article>
+      </div>
+      <div id="lesson-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="lesson-title">
+        <div class="modal-content">
+          <button id="close-lesson" class="close" aria-label="Tutup">✕</button>
+          <h4 id="lesson-title"></h4>
+          <div id="lesson-body"></div>
+          <div class="modal-actions">
+            <button id="mark-complete" class="primary">Tandai Selesai</button>
+            <button id="next-quiz" class="secondary">Kerjakan Kuis</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiz -->
+    <section id="quiz" class="hidden" aria-hidden="true">
+      <h3>Kuis Kesadaran Ekonomi</h3>
+      <div id="quiz-area">
+        <p id="quiz-intro">Tes cepat: cek pemahaman dasar. Skor Anda disimpan secara lokal.</p>
+        <div id="question-box"></div>
+        <div class="quiz-controls">
+          <button id="prev-q" class="secondary">Sebelumnya</button>
+          <button id="next-q" class="secondary">Berikutnya</button>
+          <button id="submit-quiz" class="primary">Kirim & Lihat Skor</button>
+        </div>
+        <div id="quiz-result" class="result hidden" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Budget calculator -->
+    <section id="budget" class="hidden" aria-hidden="true">
+      <h3>Kalkulator Anggaran Sederhana</h3>
+      <form id="budget-form" class="budget-form" onsubmit="return false;">
+        <label>Pendapatan bulanan (Rp):
+          <input type="number" id="income" required min="0" step="1000" />
+        </label>
+        <label>Pengeluaran bulanan total (Rp):
+          <input type="number" id="expenses" required min="0" step="1000" />
+        </label>
+        <button id="calc-budget" class="primary">Hitung</button>
+      </form>
+      <div id="budget-result" class="budget-result" aria-live="polite"></div>
+    </section>
+
+    <!-- Resources -->
+    <section id="resources" class="hidden" aria-hidden="true">
+      <h3>Sumber & Cara Terlibat</h3>
+      <ul>
+        <li><strong>Materi Gratis:</strong> Panduan anggaran, pelatihan keterampilan, komunitas lokal.</li>
+        <li><strong>Program Lokal:</strong> Carilah layanan mikro-kredit terpercaya dan koperasi setempat.</li>
+        <li><strong>Donasi:</strong> Dukung LSM lokal yang fokus pada pelatihan keterampilan & bantuan modal.</li>
+      </ul>
+      <p>Kontak relawan / partnership: <a href="mailto:info@bijakekonomi.id">info@bijakekonomi.id</a></p>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <p>© <span id="year"></span> BijakEkonomi — Edukasi untuk masa depan yang lebih stabil.</p>
+        <p class="small">Situs demo — gunakan konten ini untuk inspirasi proyek nyata.</p>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', ()=> {
+      const sections = {
+        lessons: document.getElementById('lessons'),
+        quiz: document.getElementById('quiz'),
+        budget: document.getElementById('budget'),
+        resources: document.getElementById('resources'),
+        hero: document.getElementById('hero')
+      };
+      const navMap = {
+        'btn-lessons': 'lessons',
+        'btn-quiz': 'quiz',
+        'btn-budget': 'budget',
+        'btn-resources': 'resources',
+        'start-lessons': 'lessons'
+      };
+      Object.keys(navMap).forEach(id=>{
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', ()=> showSection(navMap[id]));
+      });
+      function showSection(name){
+        Object.entries(sections).forEach(([k,el])=>{
+          if (!el) return;
+          if (k === name){el.classList.remove('hidden');el.setAttribute('aria-hidden','false');el.scrollIntoView({behavior:'smooth'});}
+          else {el.classList.add('hidden');el.setAttribute('aria-hidden','true');}
+        });
+      }
+      showSection('hero');
+
+      // LESSON MODAL
+      const lessonModal = document.getElementById('lesson-modal');
+      const lessonTitle = document.getElementById('lesson-title');
+      const lessonBody = document.getElementById('lesson-body');
+      const closeLesson = document.getElementById('close-lesson');
+      const markCompleteBtn = document.getElementById('mark-complete');
+      const nextQuizBtn = document.getElementById('next-quiz');
+      const lessonsContent = {
+        budget:{title:'Dasar-dasar Anggaran',body:`<p>Mulai dengan mencatat semua pemasukan dan pengeluaran. Susun prioritas:</p><ol><li>Tulis pemasukan bulanan</li><li>Catat pengeluaran rutin</li><li>Targetkan menyisihkan minimal 10% untuk tabungan</li></ol>`},
+        savings:{title:'Menabung & Dana Darurat',body:`<p>Buat target realistis: mulai dari jumlah kecil (mis. 10.000/bulan). Gunakan celengan terpisah atau rekening khusus.</p>`},
+        income:{title:'Pendapatan Tambahan',body:`<p>Pikirkan layanan yang bisa Anda tawarkan dengan modal kecil: jasa, kerajinan, makanan rumahan, atau keterampilan digital.</p>`}
+      };
+      document.querySelectorAll('.open-lesson').forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          const id = btn.dataset.lesson;
+          const data = lessonsContent[id];
+          lessonTitle.innerText = data.title;
+          lessonBody.innerHTML = data.body;
+          lessonModal.classList.remove('hidden');
+          lessonModal.dataset.current = id;
+        });
+      });
+      closeLesson.addEventListener('click', ()=> lessonModal.classList.add('hidden'));
+      markCompleteBtn.addEventListener('click', ()=>{
+        const id = lessonModal.dataset.current;
+        if (!id) return;
+        const done = JSON.parse(localStorage.getItem('lessonsDone') || '[]');
+        if (!done.includes(id)) {
+          done.push(id);
+          localStorage.setItem('lessonsDone', JSON.stringify(done));
+          alert('Pelajaran ditandai selesai. Terima kasih!');
+        } else alert('Pelajaran sudah selesai sebelumnya.');
+        lessonModal.classList.add('hidden');
+      });
+      nextQuizBtn.addEventListener('click', ()=>{lessonModal.classList.add('hidden');showSection('quiz');});
+
+      // QUIZ
+      const quizQuestions = [
+        {q:"Apa langkah pertama membuat anggaran?",choices:["Membuka usaha","Mencatat semua pemasukan dan pengeluaran","Mencicil hutang"],answer:1},
+        {q:"Berapa persen minimal target tabungan?",choices:["10%","50%","1%"],answer:0},
+        {q:"Dana darurat ideal berapa bulan pengeluaran?",choices:["1 bulan","3-6 bulan","12 bulan"],answer:1}
+      ];
+      let currentQ=0;
+      const questionBox=document.getElementById('question-box');
+      const prevQ=document.getElementById('prev-q');
+      const nextQ=document.getElementById('next-q');
+      const submitQuiz=document.getElementById('submit-quiz');
+      const quizResult=document.getElementById('quiz-result');
+
+      function renderQuestion(i){
+        const obj=quizQuestions[i];
+        let html=`<p><strong>Pertanyaan ${i+1}:</strong> ${obj.q}</p><form id="qform">`;
+        obj.choices.forEach((c,index)=>{
+          const checked=(getSavedAnswer(i)===index)?'checked':'';
+          html+=`<label><input type="radio" name="choice" value="${index}" ${checked}> ${c}</label><br>`;
+        });
+        html+='</form>';
+        questionBox.innerHTML=html;
+      }
+      function getSavedAnswer(q){const ans=JSON.parse(localStorage.getItem('quizAnswers')||'{}');return ans[q];}
+      function saveAnswer(q,v){const ans=JSON.parse(localStorage.getItem('quizAnswers')||'{}');ans[q]=v;localStorage.setItem('quizAnswers',JSON.stringify(ans));}
+      questionBox.addEventListener('change',(e)=>{if(e.target.name==='choice'){saveAnswer(currentQ,Number(e.target.value));}});
+      prevQ.addEventListener('click',()=>{if(currentQ>0){currentQ--;renderQuestion(currentQ);}});
+      nextQ.addEventListener('click',()=>{if(currentQ<quizQuestions.length-1){currentQ++;renderQuestion(currentQ);}});
+      submitQuiz.addEventListener('click',()=>{
+        const answers=JSON.parse(localStorage.getItem('quizAnswers')||'{}');let correct=0;
+        quizQuestions.forEach((q,i)=>{if(answers[i]!==undefined && Number(answers[i])===q.answer) correct++;});
+        const percent=Math.round(correct*100/quizQuestions.length);
+        quizResult.classList.remove('hidden');
+        quizResult.innerHTML=`<p>Skor Anda: <strong>${correct}/${quizQuestions.length}</strong> (${percent}%)</p>`;
+        if(percent>=70){quizResult.innerHTML+=`<p>Selamat! Anda mendapatkan lencana <em>Dasar Keuangan</em>.</p>`;}
+      });
+      renderQuestion(currentQ);
+
+      // Budget kalkulator
+      const calcBtn=document.getElementById('calc-budget');
+      const incomeInput=document.getElementById('income');
+      const expensesInput=document.getElementById('expenses');
+      const budgetResult=document.getElementById('budget-result');
+      calcBtn.addEventListener('click',()=>{
+        const inc=Number(incomeInput.value||0);
+        const exp=Number(expensesInput.value||0);
+        const savings=inc-exp;
+        let advice='';
+        const ratio=Math.round((savings/inc)*100);
+        budgetResult.innerHTML=`<p>Pendapatan: Rp ${inc.toLocaleString('id-ID')}</p>
+        <p>Pengeluaran: Rp ${exp.toLocaleString('id-ID')}</p>
+        <p><strong>Sisa/Tabungan potensial: Rp ${savings.toLocaleString('id-ID')}</strong> (${ratio}% dari pendapatan)</p>`;
+        if(savings<=0) advice='Pengeluaran >= pendapatan — kurangi biaya tidak penting.';
+        else if(ratio<10) advice='Tabungan kurang dari 10% — coba sisihkan lebih banyak.';
+        else advice='Bagus! Alokasikan sebagian untuk dana darurat (3–6 bulan).';
+        budgetResult.innerHTML+=`<p><em>Rekomendasi:</em> ${advice}</p>`;
+      });
+
+      // Footer tahun
+      document.getElementById('year').innerText=new Date().getFullYear();
+    });
+  </script>
+</body>
+</html>
